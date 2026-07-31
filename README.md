@@ -1,35 +1,51 @@
-# Build the Dashboard (student scaffold)
+# ALICE Track A - Team DataX
+# ⚡ Track A: Explainable Electricity Demand Forecasting Platform
+**ESILV x ALICE ML Workshop | Faculty of AI, UTM**
 
-Session goal: build the Streamlit dashboard, connect it to the FastAPI backend,
-and handle errors cleanly. The structure, sidebar and most components are given
-so you focus on the three things that matter.
+**ESILV x ALICE Applied AI ML Workshop**  
+**Faculty of Artificial Intelligence, Universiti Teknologi Malaysia (UTM)**
+An end-to-end AI decision-support system built to help energy engineers forecast power consumption, understand driver variables through Explainable AI (XAI), and optimize electricity generation mixes.
 
-## What is given vs what you build
+---
 
-| Given (do not edit) | You build (look for `# TODO`) |
-|---|---|
-| `app.py` (navigation), `components/sidebar.py`, `components/cards.py` | `utils/api_client.py` (connect to the backend) |
-| `pages/data_overview.py`, `explainability.py`, `optimization.py` | `pages/forecasting.py` (assemble the forecast page) |
-| `utils/formatting.py`, most of `components/charts.py` | `components/charts.py::forecast_curve` (the main chart) |
+## 📌 Project Overview & Business Value
+Energy grid planners and operators constantly face the challenge of generating electricity to meet fluctuating consumption demands without risking grid overload, wasteful over-generation, or excessive carbon emissions.
+## 👥 Team Contribution Breakdown
 
-## Steps
-1. `utils/api_client.py`: complete `model_info`, `forecast`, `optimize`
-   (copy the pattern in `health`). This is the **connect to backend** part.
-2. `components/charts.py::forecast_curve`: build the actual-vs-forecast line chart.
-3. `pages/forecasting.py`: wire the KPI row, the forecast chart, the metrics
-   table and the comparison bar (four `# TODO`s).
+This applied AI proof-of-concept is a **Decision-Support Platform** designed to:
+1. **Forecast Day-Ahead (t+24) Electricity Demand:** Utilize real-world historical grid load, calendar parameters, and atmospheric weather records to predict exact consumption over the next 24 hours.
+2. **Provide Actionable Explainability (XAI):** Go beyond black-box forecasting by presenting explainable AI insights (SHAP analysis) so energy engineers understand *why* certain demand spikes occur (e.g., severe heat, holiday weekends).
+3. **Advanced Energy-Mix Optimization (Optional Module):** Leverage Linear Programming (`PuLP`) to recommend an economically optimal and environmentally clean power plant dispatch schedule (wind, solar, hydro, coal, nuclear, biomass) under user-defined renewable share floors and carbon emission caps.
+| Team Member | Role & Component | Key Contributions | Internal Deadline |
+| :--- | :--- | :--- | :--- |
+| **Lavinia** | **Part 1: Notebooks & AI Modeling** | • Data cleaning, exploratory analysis & feature engineering<br>• Model training (Scikit-Learn/XGBoost) & SHAP explainability<br>• Exporting pre-trained `.joblib` model artifacts | **Tuesday** |
+| **Arif** | **Part 2: FastAPI Backend Engine** | • REST API server development with FastAPI & Uvicorn<br>• Pydantic input validation contracts & automated inference<br>• Linear programming Energy-Mix Optimization module | **Wednesday** |
+| **Jimmy** | **Part 3: Streamlit Web Dashboard** | • Modular, multi-page UI architecture (`pages/`, `components/`)<br>• Interactive Plotly charts & KPI visualization widgets<br>• HTTP networking & communication (`api_client.py`) | **Thursday** |
 
-## Run
+---
+
+## 👥 Team Members & Contribution Breakdown
+
+Our team followed a collaborative applied engineering workflow to build the three foundational pillars of the AI architecture:
+
+| Team Member | Workshop Responsibility & Role | Detailed Contributions | Internal Timeline |
+| :--- | :--- | :--- | :--- |
+| **Lavinia** | **Part 1: Data Science & Modeling Lead** *(Jupyter Notebooks & ML Pipeline)* | • Business domain exploratory analysis & data cleaning.<br>• Feature engineering (cyclic time math, lags, rolling statistics).<br>• Training baseline & advanced ML models (Scikit-Learn/XGBoost).<br>• SHAP explainability analysis and exporting artifacts (`.joblib`). | Completed by **Tuesday** |
+| **Arif** | **Part 2: Backend Engineering Lead** *(FastAPI Prediction Service)* | • Architecting automated REST API server using FastAPI & Uvicorn.<br>• Implementing data validation contracts using Pydantic schemas.<br>• Automating deterministic online preprocessing & inference execution.<br>• Integrating decision-support linear programming optimization module. | Completed by **Wednesday** |
+| **Jimmy** | **Part 3: Frontend & UI/UX Lead** *(Modular Streamlit Dashboard)* | • Architecting a multi-page, modular Streamlit user interface.<br>• Connecting frontend widgets to backend API via interactive networking.<br>• Building dynamic visual charting components (Plotly charts & KPI cards).<br>• Ensuring seamless user journey from upload to decision interpretation. | Completed by **Thursday** |
+## 🏛️ Architecture Overview
+* **`notebooks/`**: Experimental research, mathematical justification, training, and model serialization.
+* **`backend_student/`**: Automated inference service (Port `8000`) that loads `.joblib` models without retraining.
+* **`frontend_student/`**: Modular decision-support web dashboard (Port `8501`) connected directly to the backend.
+* **Optional Advanced Module**: Integrated PuLP linear programming optimizer for cost/carbon generation planning.
+
+---
+
+## 🏛️ System Architecture
+To ensure scalability, maintainability, and clean separation of concerns, our codebase strictly implements a **three-tier architecture**:
+## 🚀 Quickstart Guide (Reproducibility)
+
+### 1. Install Dependencies
+Ensure Python 3.10+ is active in your virtual environment (`.venv` or Conda):
 ```bash
-# 1) start the backend on :8000 first (see ../backend)
-cd frontend_student
-../.venv/bin/python -m streamlit run app.py
-```
-Sidebar: confirm "Connected", upload `../backend/sample_test/energy_2018_slice.csv`,
-press **Run forecast**. You are done when the Forecast page shows the curve,
-the KPI cards and the model-vs-baselines table.
-
-## Error handling
-Every `api_client` function returns `(ok, data_or_error)`. When `ok` is False,
-show the error with `st.error(...)` instead of crashing. The sidebar already
-does this for the forecast call; keep the same habit in your pages.
+pip install -r requirements.txt
