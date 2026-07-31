@@ -39,8 +39,10 @@ class OptimizeRequest(BaseModel):
     capacities: Optional[Dict[str, float]] = None
 
 class OptimizeResponse(BaseModel):
-    status: str
-    sources: Dict[str, float]
-    total_cost: float
-    total_emissions: float
-    shortfall: float
+    feasible: bool
+    message: str
+    allocation: List[dict] = []
+    total_cost: Optional[float] = None
+    total_emissions: Optional[float] = None
+    renewable_share: Optional[float] = None
+    demand: Optional[float] = None

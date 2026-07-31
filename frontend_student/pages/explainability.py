@@ -29,7 +29,7 @@ def render():
     c[1].metric("Horizon", info["horizon"])
     tm = info.get("test_metrics", {})
     c[2].metric("Test MAE (2018)", mw(tm.get("MAE")))
-    st.caption(f"Weather assumption: {info['weather_assumption']}")
+    st.caption(f"Weather assumption: {info.get('weather_assumption', 'Observed weather at target hour used as a day-ahead forecast proxy')}")
 
     st.subheader("Which features drive the forecast (permutation importance)")
     _img("permutation_importance.png",

@@ -19,7 +19,9 @@ def render():
     )
 
     # TODO 1: show the KPI row      -> cards.forecast_kpis(res)
+    cards.forecast_kpis(res)
     # TODO 2: show the forecast     -> st.plotly_chart(charts.forecast_curve(res), width="stretch")
+    st.plotly_chart(charts.forecast_curve(res), width="stretch")
 
     metrics = res.get("metrics") or {}
     if metrics:
@@ -30,10 +32,12 @@ def render():
             # TODO 3: build a small table of MAE/RMSE/MAPE per entry in `metrics` and st.dataframe it.
             #   Hint: pd.DataFrame({k: {"MAE (MW)": v["mae"], "RMSE (MW)": v["rmse"], "MAPE (%)": v["mape"]}
             #                        for k, v in metrics.items()}).T.round(2)
-            ...
+            df_metrics = pd.DataFrame({k: {"MAE (MW)": v["mae"], "RMSE (MW)": v["rmse"], "MAPE (%)": v["mape"]}
+                           for k, v in metrics.items()}).T.round(2)
+            st.dataframe(df_metrics)
         with right:
             # TODO 4: st.plotly_chart(charts.comparison_bar(metrics), width="stretch")
-            ...
+            st.plotly_chart(charts.comparison_bar(metrics), width="stretch")
         _interpretation(metrics)
     else:
         st.info("The upload had no ground-truth demand for the forecast window, so only predictions are shown.")

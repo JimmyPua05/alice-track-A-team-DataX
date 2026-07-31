@@ -22,7 +22,26 @@ def forecast_curve(res: dict) -> go.Figure:
       fig.update_layout(title="Day-ahead demand forecast", yaxis_title="MW", **_LAYOUT)
     Return the figure.
     """
-    ...
+    # 1. Pull out a blank canvas from our artist's toolkit:
+    fig = go.Figure()
+    
+    # 2. Convert raw text timestamps into mathematical hours along the bottom X-axis:
+    x = pd.to_datetime(res["timestamps"])
+    
+    # 3. LAYER 1: Draw the Actual Electrical Demand (Solid Blue Line)
+    if _has(res["actual"]):
+        fig.add_scatter(x=x, y=res["actual"], mode="lines", line=dict(color=BLUE), name="actual demand")
+    
+    # 4. LAYER 2: Draw our AI Model's Predictions (Dashed Orange Line)
+    fig.add_scatter(x=x, y=res["predictions"], mode="lines", line=dict(color=ORANGE, dash="dash"), name=f"forecast ({res['model_name']})")
+    
+    # 5. LAYER 3: Draw an Industry Reference Benchmark (Dotted Green Line)
+    if _has(res["reference"]):
+        fig.add_scatter(x=x, y=res["reference"], mode="lines", line=dict(color=GREEN, dash="dot"), name="provided reference")
+        
+    # 6. Apply professional labels and styles to our chart!
+    fig.update_layout(title="Day-ahead demand forecast", yaxis_title="MW", **_LAYOUT)
+    return fig
 
 
 def demand_history(df: pd.DataFrame, target="total load actual") -> go.Figure:

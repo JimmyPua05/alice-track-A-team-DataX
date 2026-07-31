@@ -14,7 +14,7 @@ MODEL_PATH = Path(
 )
 
 WEATHER_PATH = Path(
-    os.environ.get("WEATHER_PATH", BACKEND_DIR / "artifacts") / "weather_hourly"
+    os.environ.get("WEATHER_PATH", BACKEND_DIR / "artifacts") / "weather_hourly.csv"
 )
 
 TARGET = "total load actual"
@@ -24,7 +24,7 @@ FEATURES = [
     "hour",
     "day_of_week",
     "month",
-    "weekend",
+    "is_weekend",
     "hour_sin",
     "hour_cos",
     "dow_sin",
@@ -46,12 +46,14 @@ WEATHER_FEATURES = ["temp", "humidity", "wind_speed"]
 
 # Energy mix optimization parameters (for the advanced module)
 ENERGY_SOURCES = {
-    "biomass": {"cost": 80, "emissions": 50, "capacity": 500},
-    "brown_coal": {"cost": 30, "emissions": 900, "capacity": 5000},
-    "gas": {"cost": 60, "emissions": 400, "capacity": 3000},
-    "hard_coal": {"cost": 40, "emissions": 800, "capacity": 4000},
-    "hydro": {"cost": 20, "emissions": 0, "capacity": 2000},
-    "nuclear": {"cost": 50, "emissions": 0, "capacity": 3000},
-    "solar": {"cost": 15, "emissions": 0, "capacity": 1000},
-    "wind": {"cost": 20, "emissions": 0, "capacity": 1500},
+    "biomass": {"cost": 80, "emissions": 50, "capacity": 500, "renewable": True},
+    "brown_coal": {"cost": 30, "emissions": 900, "capacity": 5000, "renewable": False},
+    "gas": {"cost": 60, "emissions": 400, "capacity": 3000, "renewable": False},
+    "hard_coal": {"cost": 40, "emissions": 800, "capacity": 4000, "renewable": False},
+    "hydro": {"cost": 20, "emissions": 0, "capacity": 2000, "renewable": True},
+    "nuclear": {"cost": 50, "emissions": 0, "capacity": 3000, "renewable": False},
+    "solar": {"cost": 15, "emissions": 0, "capacity": 1000, "renewable": True},
+    "wind": {"cost": 20, "emissions": 0, "capacity": 1500, "renewable": True},
 }
+PRESSURE_BOUNDS = (870, 1085)
+WIND_BOUNDS = (0, 40)
